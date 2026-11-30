@@ -29,6 +29,9 @@ for(let x=-80;x<=80;x+=32)for(let z=-80;z<=80;z+=32){
 }
 function tree(x,z){box(scene,.45,2.7,.45,x,1.35,z,0x725441);const m=new T.Mesh(new T.IcosahedronGeometry(1.6,0),mat(0x4f8155));m.position.set(x,3.2,z);scene.add(m)}
 for(let i=-96;i<=96;i+=32)for(let j=-96;j<=96;j+=32){tree(i+7,j+7);box(scene,.14,4.3,.14,i-6,2.15,j+6,0x505e69);box(scene,.8,.17,.4,i-6,4.3,j+6,0xf9e8b7)}
+// Batch static buildings, roads and street furniture to reduce mobile draw calls.
+const staticGroups=new Map();for(const m of [...scene.children]){if(!m.isMesh||m.geometry!==unit)continue;m.updateMatrix();if(!staticGroups.has(m.material))staticGroups.set(m.material,[]);staticGroups.get(m.material).push(m)}
+for(const [material,meshes] of staticGroups){const batch=new T.InstancedMesh(unit,material,meshes.length);meshes.forEach((m,i)=>{batch.setMatrixAt(i,m.matrix);scene.remove(m)});batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();scene.add(batch)}
 function person(color){const g=new T.Group();box(g,.62,.74,.38,0,1.05,0,color);box(g,.4,.42,.38,0,1.63,0,0xd5a27c);box(g,.45,.14,.42,0,1.88,0,0x26313d);const l=box(g,.23,.65,.25,-.16,.35,0,0x263849),r=box(g,.23,.65,.25,.16,.35,0,0x263849);box(g,.18,.65,.22,-.42,1.04,0,color);box(g,.18,.65,.22,.42,1.04,0,color);g.userData.legs=[l,r];return g}
 const player=person(0x72d53b);scene.add(player);player.position.set(0,0,4);
 function vehicle(x,z,color,bike=false){const g=new T.Group();const w=bike?.68:1.85,d=bike?2.25:3.8;box(g,w,bike?.55:.65,d,0,.65,0,color);if(bike){box(g,.42,.18,.8,0,1,0,0x20252d);box(g,.85,.13,.13,0,1.12,.65,0x303841)}else{box(g,1.55,.62,1.9,0,1.25,-.18,0x304656);box(g,1.58,.14,1.93,0,1.62,-.18,color);box(g,.52,.17,.08,-.55,.74,1.93,0xffefca);box(g,.52,.17,.08,.55,.74,1.93,0xffefca)}
