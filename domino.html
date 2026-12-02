@@ -7,7 +7,7 @@ body{background:#101b17;font-family:system-ui,-apple-system,sans-serif}
 body:has(#game:not([hidden])) header{display:none}
 main{max-width:none;padding:0;gap:0}
 main>section:last-child,#chatbox{display:none!important}
-#game{position:relative;min-height:100dvh;max-width:none;gap:0;padding:0;border:0;border-radius:0;background:#18382a;display:flex;flex-direction:column;overflow:hidden}
+#game{position:relative;height:100dvh;min-height:100dvh;max-width:none;gap:0;padding:0;border:0;border-radius:0;background:#18382a;display:flex;flex-direction:column;overflow:hidden}
 #game> .row:first-child{position:absolute;z-index:5;top:8px;left:10px;right:10px;pointer-events:none}
 #game> .row:first-child h2,#invite{display:none!important}
 #game> .row:first-child .row{margin-left:auto;pointer-events:auto}
@@ -16,7 +16,7 @@ main>section:last-child,#chatbox{display:none!important}
 #score div{display:flex;align-items:center;gap:6px;padding:4px 7px;background:#122a21c9;border:1px solid #ffffff24;border-radius:7px}
 #score small{font-size:10px;color:#e5e9da}#score strong{font-size:17px;color:#f4e4a8!important}
 #meta,#last{display:none}
-.felt{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:0;flex:1;overflow:hidden;padding:0;border:clamp(8px,1.9vw,22px) solid #634126;border-radius:clamp(20px,4vw,46px);background:radial-gradient(ellipse at 50% 42%,#387d50,#235c3c 58%,#17402b);box-shadow:inset 0 0 0 2px #b48a4c,inset 0 0 0 5px #193c29,inset 0 0 48px #071c1380,0 3px 12px #0008;margin:0}
+.felt{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:0;flex:1 1 0;overflow:hidden;padding:0;border:clamp(8px,1.9vw,22px) solid #634126;border-radius:clamp(20px,4vw,46px);background:radial-gradient(ellipse at 50% 42%,#387d50,#235c3c 58%,#17402b);box-shadow:inset 0 0 0 2px #b48a4c,inset 0 0 0 5px #193c29,inset 0 0 48px #071c1380,0 3px 12px #0008;margin:0}
 .felt:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff04 0px,#ffffff04 1px,transparent 1px,transparent 3px);pointer-events:none}
 .seats{position:absolute;inset:0;display:block;pointer-events:none;z-index:2}
 .seat{position:absolute;width:max-content;max-width:30%;min-width:65px;transform:translate(-50%,-50%);padding:5px 8px;border:1px solid #ffffff30;background:#103625d9;border-radius:8px;box-shadow:0 2px 8px #0004;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff}
@@ -26,7 +26,7 @@ main>section:last-child,#chatbox{display:none!important}
 .seat[data-pos="1"]{left:0;top:50%;transform:translate(3px,-50%);max-width:24%;min-width:0}
 .seat[data-pos="2"]{left:50%;top:34px;transform:translateX(-50%)}
 .seat[data-pos="3"]{left:auto;right:0;top:50%;transform:translate(-3px,-50%);max-width:24%;min-width:0}
-.chain{position:relative;flex:1;display:block;min-height:180px;max-width:none;margin:80px 14% 53px;padding:0}
+.chain{position:relative;flex:1 1 0;display:block;min-height:0;height:0;max-width:none;margin:80px 14% 53px;padding:0}
 .chain svg{display:block;width:100%;height:100%;overflow:visible}
 .chain>.empty{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#e9f1df}
 #status{background:transparent;color:#f5e9be;font-size:12px;padding:5px;flex:none;border-radius:0}
@@ -40,7 +40,7 @@ main>section:last-child,#chatbox{display:none!important}
 .actions{gap:5px}.actions button{font-size:12px;padding:6px 12px;background:#254433;border-color:#ffffff30}.actions button:disabled{display:none}
 #start,#next{margin:4px auto 10px;width:min(280px,85vw);padding:10px;background:#e7c67e;color:#272011}
 #error{padding:0 10px;background:#18261e}.error:empty{display:none}
-@media(orientation:landscape) and (max-height:600px){#game{min-height:100dvh}.felt{border-width:9px;border-radius:22px}.chain{margin:49px 14% 32px;min-height:100px}.seat[data-pos="2"]{top:5px}.seat[data-pos="0"]{bottom:2px}.seat{padding:3px 6px}.seat small{font-size:9px}.hand .tile .half{width:clamp(23px,7dvh,34px);height:clamp(23px,7dvh,34px)}.hand .dot{width:5px;height:5px}#playarea{padding-bottom:3px}.hand{margin:2px 0 4px!important}#status{padding:3px}.actions button{padding:4px 10px}}
+@media(orientation:landscape) and (max-height:600px){#game{min-height:100dvh}.felt{border-width:9px;border-radius:22px}.chain{margin:49px 14% 32px;min-height:0}.seat[data-pos="2"]{top:5px}.seat[data-pos="0"]{bottom:2px}.seat{padding:3px 6px}.seat small{font-size:9px}.hand .tile .half{width:clamp(23px,7dvh,34px);height:clamp(23px,7dvh,34px)}.hand .dot{width:5px;height:5px}#playarea{padding-bottom:3px}.hand{margin:2px 0 4px!important}#status{padding:3px}.actions button{padding:4px 10px}}
 </style></head><body><header><b>NEON<span>PLAY</span> · DOMINÓ</b><a href="./index.html">← Jogos</a></header><main>
 <section id="home"><h1>Dominó <em>online</em></h1><p>Crie uma mesa e convide seus amigos pelo WhatsApp. Sem cadastro e sem dinheiro real.</p><label>Seu nome<input id="name" maxlength="24" autocomplete="nickname" placeholder="Digite seu nome"></label><label>Modo de jogo<select id="size"><option value="4">4 jogadores · duplas</option><option value="2">2 jogadores · individual</option></select></label><button class="primary" id="robots">Jogar contra robôs</button><button class="primary" id="duo">Eu + amigo contra 2 robôs</button><button class="primary" id="create">Criar mesa privada</button><div id="joinbox" hidden><p>Você recebeu um convite!</p><button class="primary" id="join">Entrar na mesa</button></div><button id="resume" hidden>Retomar última mesa</button></section>
 <section id="game" hidden><div class="row spread"><h2>Mesa de dominó</h2><div class="row"><button id="invite">Convidar</button><button id="leave">Voltar</button></div></div><div id="score" class="score"></div><div id="meta" class="row spread"></div><div class="felt"><div class="seats" id="seats"></div><div class="chain" id="chain"></div><div class="hint" id="last"></div></div><div id="status" class="status"></div><div id="playarea" hidden><div class="row spread"><b>Suas peças</b><small id="stock"></small></div><div class="hand" id="hand" style="margin:12px 0"></div><div class="actions"><button id="left">← Esquerda</button><button id="right">Direita →</button><button id="draw">Comprar</button><button id="pass">Passar</button></div></div><button class="primary" id="start" hidden>Iniciar partida</button><button class="primary" id="next" hidden>Próxima rodada</button></section>
@@ -82,7 +82,7 @@ function drawChain(s){
  const rect=box.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height);let best=null;
  for(let cols=2;cols<=14;cols++){const items=layoutTrack(s.chain,cols),xs=items.map(p=>p.x),ys=items.map(p=>p.y);
  const l=Math.min(...items.map(p=>p.x-(p.angle===90?.5:1))),r=Math.max(...items.map(p=>p.x+(p.angle===90?.5:1))),top=Math.min(...items.map(p=>p.y-(p.angle===90?1:.5))),bottom=Math.max(...items.map(p=>p.y+(p.angle===90?1:.5)));
- const scale=Math.min(57,w/(r-l+.28),h/(bottom-top+.28));if(!best||scale>best.scale)best={items,l,r,top,bottom,scale};}
+ const scale=Math.min(57,w/(r-l+.28),h/(bottom-top+.28));if(!best||scale>=best.scale)best={items,l,r,top,bottom,scale};}
  const {items,l,r,top,bottom,scale}=best;
  const svg=svgNode("svg",{viewBox:[(l+r)/2-w/scale/2,(top+bottom)/2-h/scale/2,w/scale,h/scale].join(" "),role:"img","aria-label":"Caminho das pedras na mesa"});
  items.forEach((p,i)=>{const g=svgNode("g",{transform:"translate("+p.x+" "+p.y+") rotate("+p.angle+")"});
