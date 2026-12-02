@@ -18,6 +18,12 @@ cat > .neon-deploy/public/_headers <<'HEADERS'
   Cache-Control: no-store, max-age=0, must-revalidate
 /domino
   Cache-Control: no-store, max-age=0, must-revalidate
+/index.html
+  Cache-Control: no-store, max-age=0, must-revalidate
+/
+  Cache-Control: no-store, max-age=0, must-revalidate
+/sueca.html
+  Cache-Control: no-store, max-age=0, must-revalidate
 /neon-version.txt
   Cache-Control: no-store
 HEADERS
