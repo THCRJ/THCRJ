@@ -10,3 +10,13 @@ test -s .neon-deploy/public/sueca.html
 test -s .neon-deploy/public/neon-city.html
 
 test -s .neon-deploy/public/domino.html
+
+git rev-parse FETCH_HEAD > .neon-deploy/public/neon-version.txt
+cat > .neon-deploy/public/_headers <<'HEADERS'
+/domino.html
+  Cache-Control: no-store, max-age=0, must-revalidate
+/domino
+  Cache-Control: no-store, max-age=0, must-revalidate
+/neon-version.txt
+  Cache-Control: no-store
+HEADERS
