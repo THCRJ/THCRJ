@@ -3,34 +3,32 @@
 @media(max-width:680px) and (orientation:portrait){#game{grid-template-columns:1fr;padding:4px;gap:6px}.board{width:100%}.felt{padding:4px;border-width:6px}.tile{font-size:clamp(6px,1.7vw,10px)}.players{grid-template-columns:repeat(2,1fr)}aside{gap:5px}.center{gap:4px}.controls button{font-size:11px;padding:6px 8px}header{padding:8px}.player{padding:5px}.log{max-height:90px}}@media(orientation:landscape) and (max-height:520px){header{padding:5px 10px}header b{font-size:14px}#game{grid-template-columns:minmax(0,1fr) minmax(205px,34%);padding:3px;gap:5px}.felt{border-width:5px;padding:2px}.board{width:min(100%,calc(100dvh - 55px))}.tile{font-size:clamp(6px,1.7dvh,10px)}aside{max-height:calc(100dvh - 40px);overflow:auto;gap:4px}.player{padding:4px;grid-template-columns:26px 1fr}.avatar{width:26px;height:26px}.avatar i{width:21px;height:21px;font-size:16px}.panel{padding:6px}.center{gap:4px}.center .brand{font-size:24px}.controls button{font-size:11px;padding:5px 7px}.log{max-height:70px}}
 
 
-/* Fixed full-width table; large individual property cards, no zoom. */
+
+/* Equal-size property cards across the entire perimeter, including corners. */
 #game{width:100%;max-width:1600px;grid-template-columns:minmax(0,1fr) minmax(200px,260px);gap:8px}
 .table-tools{grid-column:1/-1;position:sticky;top:0;z-index:5;background:#14291e;border:1px solid #52745c;border-radius:12px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;box-shadow:0 3px 8px #0005}
 .table-tools .dice{flex:none;gap:4px}.table-tools .die{width:36px;height:36px;font-size:32px}
 .table-tools .status{font-size:13px}.table-tools .controls{flex:1;justify-content:flex-start}.table-tools .controls button{font-size:13px;padding:8px 12px}
 .felt{display:block;overflow:visible;min-width:0;padding:5px}
-.board{width:100%;min-width:0;max-width:none;height:auto;aspect-ratio:1.12;grid-template-columns:minmax(90px,1.9fr) repeat(9,minmax(0,1fr)) minmax(90px,1.9fr);grid-template-rows:minmax(105px,1.9fr) repeat(9,minmax(44px,1fr)) minmax(105px,1.9fr);gap:3px}
-.tile{grid-row:var(--r);grid-column:var(--c);font-size:clamp(10px,1.03vw,15px);padding:4px 2px;gap:2px;border-radius:6px;border:1px solid #b8aa86;background:linear-gradient(150deg,#fffdf3,#e9e2ca);box-shadow:0 2px 2px #0003;justify-content:center;line-height:1.1}
-.tile .stripe{height:7px;pointer-events:none}.tile .name{font-weight:850;padding-top:5px;overflow-wrap:anywhere;max-width:100%}
-.tile .price{font-size:1em;font-weight:850;color:#354433}.tile .owner-name{display:block;position:relative;width:100%;padding:3px 1px;background:var(--owner);color:var(--owner-text);font-size:clamp(9px,.95vw,13px);font-weight:900;line-height:1.05;overflow-wrap:anywhere;border-radius:3px}
-.tile.owned .stripe{height:4px;top:auto;bottom:0}.tile.owned .name{padding-top:0}.tile.owned{border:2px solid var(--owner);box-shadow:0 2px 3px #0005}
-.tile .building{font-size:10px;font-weight:800;line-height:1}.tile .tokens{position:static;flex:none;min-height:0}.tile.occupied{padding-bottom:3px}
-.tile.side{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;column-gap:3px;padding:3px 4px}.tile.side .owner-name{grid-column:1/-1}.tile.side .name{font-size:clamp(10px,1vw,14px);padding:0}.tile.side .price{font-size:11px}.tile.side .building,.tile.side .tokens{grid-column:1/-1}.tile.side.occupied .name{padding:0}
+.board{--card-height:clamp(70px,6.5vw,96px);width:100%;min-width:0;max-width:none;height:auto;aspect-ratio:auto;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(11,var(--card-height));gap:3px;align-items:stretch;justify-items:stretch}
+.tile,.tile.side,.tile.mobile-side{grid-row:var(--r);grid-column:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:5px 2px 3px;gap:2px;border-radius:5px;border:2px solid #c6bb9c;background:linear-gradient(150deg,#fffdf3,#eee7d3);box-shadow:0 1px 2px #0003;text-align:center;font-size:clamp(10px,1.05vw,14px);line-height:1.08;overflow:hidden}
+.tile .stripe{height:5px;pointer-events:none}
+.tile .name,.tile.side .name,.tile.mobile-side .name{font-size:inherit;font-weight:850;padding:2px 0 0;max-width:100%;overflow-wrap:anywhere}
+.tile .price,.tile.side .price,.tile.mobile-side .price{font-size:1em;font-weight:850;color:#354433}
+.tile .owner-name,.tile.side .owner-name,.tile.mobile-side .owner-name{display:block;position:relative;width:100%;padding:2px 1px;background:var(--owner);color:var(--owner-text);font-size:.84em;font-weight:900;line-height:1.06;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px;flex-shrink:0}
+.tile.owned .stripe{height:4px;top:auto;bottom:0}.tile.owned .name{padding:0}.tile.owned{border-color:var(--owner)}
+.tile .building{font-size:.82em;font-weight:800;line-height:1;flex-shrink:0}.tile .tokens{position:static;flex:none;gap:1px;min-height:0}.tile.occupied{padding:5px 2px 3px}.tile .pawn{width:10px;height:10px}
 .tile.focus{outline:3px solid #ffda72;outline-offset:-3px}
 .center{grid-row:2/11;grid-column:2/11;gap:5px;background:radial-gradient(ellipse,#317448,#245b39)}.center .brand{font-size:clamp(22px,3.5vw,40px);opacity:.85}
 .player{border-left:4px solid var(--player-color,#64846a)}.player b{white-space:normal;overflow-wrap:anywhere}
 #propertyOwner{font-size:15px;padding:7px;border-radius:6px;font-weight:900;overflow-wrap:anywhere;background:var(--owner,#dce9ce);color:var(--owner-text,#24412a)}
 @media(max-width:1000px){#game{grid-template-columns:minmax(0,1fr)}aside{max-height:none;overflow:visible}.players{grid-template-columns:repeat(4,minmax(0,1fr))}.felt{max-width:100%;padding:3px}}
-/* On narrow phones the same 40-card path uses a taller perimeter:
-   7 columns x 15 rows, with broad cards on both long sides. */
 @media(max-width:600px){
  #game{padding:3px;gap:5px}.felt{padding:3px;border-width:4px;border-radius:12px;max-height:none;overflow:visible}
- .board{grid-template-columns:minmax(0,1.85fr) repeat(5,minmax(0,1fr)) minmax(0,1.85fr);grid-template-rows:104px repeat(13,minmax(46px,auto)) 104px;aspect-ratio:auto;gap:2px}
+ .board{--card-height:76px;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(15,var(--card-height));gap:2px}
  .center{grid-row:2/15;grid-column:2/7;padding:3px}.center .brand{font-size:clamp(15px,4.7vw,26px)}
- .tile{grid-row:var(--mr);grid-column:var(--mc);font-size:10px;min-height:46px;padding:3px 1px;gap:2px;border-radius:4px;line-height:1.08}
- .tile .owner-name{font-size:9px;padding:2px 0;line-height:1.05;overflow-wrap:anywhere;max-width:100%}.tile .price{font-size:10px}.tile .building{font-size:9px}.tile .stripe{height:5px}.tile .tokens{gap:1px}.pawn{width:9px;height:9px}
- .tile.side{display:flex;padding:3px 1px}.tile.side .name{font-size:10px}.tile.side .price{font-size:10px}
- .tile.mobile-side{display:flex;min-height:46px;gap:1px;padding:3px 2px}.tile.mobile-side .name{font-size:11px;padding:0}.tile.mobile-side .owner-name{font-size:10px}.tile.mobile-side .price{font-size:11px}
+ .tile,.tile.side,.tile.mobile-side{grid-row:var(--mr);grid-column:var(--mc);font-size:10px;padding:5px 1px 2px;gap:2px;border-radius:4px;line-height:1.08}
+ .tile.occupied{padding:5px 1px 2px}.tile .pawn{width:8px;height:8px}
  .table-tools{padding:5px 7px;gap:5px}.table-tools .die{width:29px;height:29px;font-size:26px}.table-tools .status{font-size:12px;flex:1}.table-tools .controls{flex:1 1 52%}.table-tools .controls button{font-size:12px;padding:8px 10px}
  .players{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
