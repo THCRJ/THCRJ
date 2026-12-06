@@ -5,13 +5,25 @@
 
 
 
-/* Proportional, equal-card board: no fixed-height tracks or forced zoom. */
-html,body{max-width:100%;overflow-x:hidden}
-#game{width:100%;max-width:1180px;grid-template-columns:minmax(0,1fr) minmax(190px,250px);gap:8px;align-items:start}
-.table-tools{grid-column:1/-1;position:sticky;top:0;z-index:5;background:#14291e;border:1px solid #52745c;border-radius:12px;padding:6px 9px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;box-shadow:0 3px 8px #0005}
-.table-tools .dice{flex:none;gap:4px}.table-tools .die{width:34px;height:34px;font-size:30px}.table-tools .status{font-size:13px}.table-tools .controls{flex:1;justify-content:flex-start}.table-tools .controls button{font-size:13px;padding:7px 12px}
-.felt{display:grid;place-items:center;overflow:hidden;min-width:0;padding:5px;max-height:none}
-.board{width:100%;max-width:760px;min-width:0;height:auto;aspect-ratio:1;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(11,minmax(0,1fr));gap:2px;align-items:stretch;justify-items:stretch}
+
+/* Single-screen game layout. Board takes only the remaining visible viewport. */
+html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+body{height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+header{flex:none;padding:6px 10px;min-height:32px}header b{font-size:14px}header a{font-size:12px}
+#join{flex:none;width:min(94%,380px);margin:8vh auto;max-height:80dvh;overflow:auto}
+#error{position:fixed;top:32px;left:8px;right:8px;z-index:20;background:#502923;border-radius:6px;font-size:11px}
+#game{flex:1;min-height:0;height:0;width:100%;max-width:1300px;margin:0 auto;padding:4px;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,300px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"tools tools" "felt side" "felt side";gap:5px;align-items:stretch;overflow:hidden}
+.table-tools{grid-area:tools;background:#14291e;border:1px solid #52745c;border-radius:9px;padding:4px 6px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;min-width:0;position:relative}
+.table-tools .dice{flex:none;gap:3px}.table-tools .die{width:26px;height:26px;font-size:23px}.table-tools .status{font-size:12px;flex:1;min-width:0}.table-tools .controls{display:flex;flex:none;gap:4px;justify-content:flex-end}.table-tools .controls button{font-size:12px;padding:6px 8px;min-height:30px}
+.table-tools .turnclock{font-size:12px;white-space:nowrap}.table-tools .exit{padding:4px 6px;font-size:10px}
+.felt{grid-area:felt;min-width:0;min-height:0;max-height:none;overflow:hidden;border-width:5px;padding:3px;border-radius:12px;display:grid;place-items:stretch;container-type:size}
+.board{width:100%;height:100%;min-width:0;min-height:0;max-width:none;aspect-ratio:auto;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(11,minmax(0,1fr));gap:2px;align-items:stretch;justify-items:stretch}
+aside{grid-area:side;display:grid;grid-template-rows:auto auto minmax(0,1fr);min-width:0;min-height:0;overflow:hidden;max-height:none;gap:5px}
+.players{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.player{padding:4px;grid-template-columns:24px minmax(0,1fr);gap:3px}.avatar{width:24px;height:24px}.avatar i{width:19px;height:19px;font-size:14px}.player b{font-size:11px}.player strong{font-size:12px}.player small{font-size:9px}
+.panel{padding:5px;gap:3px;min-height:0}.panel h2{font-size:11px}.panel p{font-size:11px;line-height:1.15}.actions button{padding:5px 7px;font-size:11px}.actions:empty{display:none}
+#historyPanel{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.log{min-height:0;max-height:none;overflow:auto;display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.15;overscroll-behavior:contain}.log div{flex:none;padding:2px 0;border-bottom:1px solid #ffffff15}
 .tile,.tile.side,.tile.mobile-side{grid-row:var(--r);grid-column:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:3px 1px;gap:1px;border-radius:4px;border:1px solid #b8aa86;background:linear-gradient(145deg,#fffdf3,#eee7d3);box-shadow:0 1px 2px #0003;text-align:center;font-size:clamp(9px,1vw,13px);line-height:1.03;overflow:hidden}
 .tile .stripe{height:3px;pointer-events:none}
 .tile .name,.tile.side .name,.tile.mobile-side .name{font-size:inherit;font-weight:850;padding:0;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex-shrink:1}
@@ -23,30 +35,36 @@ html,body{max-width:100%;overflow-x:hidden}
 .center{grid-row:2/11;grid-column:2/11;gap:5px;background:radial-gradient(ellipse,#317448,#245b39)}.center .brand{font-size:clamp(20px,3vw,34px);opacity:.85}
 .player{border-left:4px solid var(--player-color,#64846a)}.player b{white-space:normal;overflow-wrap:anywhere}
 #propertyOwner{font-size:14px;padding:6px;border-radius:6px;font-weight:900;overflow-wrap:anywhere;background:var(--owner,#dce9ce);color:var(--owner-text,#24412a)}
-@media(max-width:1000px){#game{grid-template-columns:minmax(0,1fr);max-width:790px}aside{max-height:none;overflow:visible}.players{grid-template-columns:repeat(4,minmax(0,1fr))}.felt{max-width:100%;padding:3px}}
-@media(max-width:600px){
- header{padding:7px 9px}header b{font-size:14px}
- #game{padding:3px;gap:5px}.felt{padding:3px;border-width:4px;border-radius:12px}
- .board{aspect-ratio:9/12;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(13,minmax(0,1fr));gap:1px}
- .center{grid-row:2/13;grid-column:2/9;padding:3px}.center .brand{font-size:clamp(15px,4.7vw,26px)}
- .tile,.tile.side,.tile.mobile-side{grid-row:var(--mr);grid-column:var(--mc);font-size:clamp(7px,2.05vw,10px);padding:2px 1px;gap:1px;border-radius:3px;line-height:1}
- .tile .owner-name,.tile.side .owner-name,.tile.mobile-side .owner-name{font-size:1em;padding:1px 0}.tile.occupied{padding:2px 1px}.tile .stripe{height:2px}.tile .pawn{width:6px;height:6px}
- .table-tools{padding:4px 6px;gap:4px}.table-tools .die{width:26px;height:26px;font-size:24px}.table-tools .status{font-size:11px;flex:1}.table-tools .controls{flex:1 1 45%}.table-tools .controls button{font-size:11px;padding:6px 9px}
- .players{grid-template-columns:repeat(2,minmax(0,1fr))}.player{padding:5px}.panel{padding:7px}
+
+/* Fit all regions in portrait; only the old-history list may scroll. */
+@media(max-width:650px) and (orientation:portrait){
+ #game{grid-template-columns:minmax(0,1fr);grid-template-rows: auto minmax(0,1fr) auto auto 52px;grid-template-areas:"players" "felt" "tools" "property" "history";gap:4px;padding:3px}
+ aside{display:contents}.players{grid-area:players;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .player{display:flex;align-items:center;gap:3px;padding:3px 2px;border-left-width:3px;border-radius:6px}.player>div{min-width:0}.player b{font-size:9px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.player strong{font-size:10px}.player small{display:none}.avatar{flex:none;width:20px;height:20px}.avatar i{width:16px;height:16px;font-size:12px}
+ .felt{border-width:4px;padding:2px}.board{width:100%;height:100%;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(13,minmax(0,1fr));gap:1px}
+ .center{grid-row:2/13;grid-column:2/9;padding:3px}.center .brand{font-size:clamp(16px,4.5vw,25px)}
+ .tile,.tile.side,.tile.mobile-side{grid-row:var(--mr);grid-column:var(--mc);font-size:clamp(7px,2vw,10px);padding:1px;gap:0;border-radius:3px;line-height:1.02}
+ .tile .owner-name,.tile.side .owner-name,.tile.mobile-side .owner-name{font-size:.9em;padding:0}.tile.occupied{padding:1px}.tile .stripe{height:2px}.tile .pawn{width:6px;height:6px}
+ #propertyPanel{grid-area:property;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 5px;padding:4px 6px;max-height:80px;overflow:hidden}
+ #propertyTitle{grid-column:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#propertyOwner{grid-column:2;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;padding:2px 5px}
+ #propertyInfo{grid-column:1/-1;font-size:10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.actions{grid-column:1/-1}.actions button{padding:4px 7px;font-size:11px}
+ #historyPanel{grid-area:history;padding:4px 6px}.log{font-size:10px;line-height:1.1}
+ .table-tools .status{font-size:11px}.table-tools .controls{flex:0 1 auto}.table-tools .controls button{font-size:11px;padding:5px 7px}.table-tools .exit{font-size:9px}
 }
 @media(orientation:landscape) and (max-height:520px){
- #game{grid-template-columns:minmax(0,1fr) 190px;max-width:100%;padding:3px;gap:4px}
- .felt{padding:3px}.board{width:100%;max-width:none;aspect-ratio:13/9;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:1px}
- .center{grid-row:2/9;grid-column:2/13}.tile,.tile.side,.tile.mobile-side{grid-row:var(--lr);grid-column:var(--lc);font-size:clamp(7px,1.1vw,11px);padding:2px 1px}.tile.occupied{padding:2px 1px}
- aside{max-height:none;overflow:visible}.players{grid-template-columns:1fr 1fr}
+ #game{grid-template-columns:minmax(0,1fr) minmax(165px,25%);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"tools tools" "felt side";gap:3px;padding:3px}
+ .felt{padding:2px;border-width:4px}.board{grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:1px}
+ .center{grid-row:2/9;grid-column:2/13}.tile,.tile.side,.tile.mobile-side{grid-row:var(--lr);grid-column:var(--lc);font-size:clamp(7px,1.05vw,10px);padding:1px;gap:0}.tile.occupied{padding:1px}.tile .owner-name{padding:0}.tile .stripe{height:2px}
+ .players{grid-template-columns:1fr 1fr}.player{padding:2px;grid-template-columns:18px minmax(0,1fr)}.avatar{width:18px;height:18px}.avatar i{width:14px;height:14px;font-size:11px}.player b{font-size:9px}.player strong{font-size:10px}.player small{display:none}
+ aside{gap:3px}.panel{padding:4px}.panel h2,.panel p,.log{font-size:10px}#propertyOwner{font-size:10px;padding:2px 3px}.actions button{font-size:10px;padding:4px 5px}
 }
 /* Stable controls and immediate feedback while a request is in flight. */
-#requestNotice{font-size:12px;color:#f6e4ad;font-weight:750;flex-basis:100%;min-height:0}
+#requestNotice{position:absolute;z-index:6;bottom:100%;left:4px;right:4px;padding:4px;background:#193c29;border-radius:4px;font-size:11px;color:#f6e4ad;font-weight:750;pointer-events:none}
 #requestNotice:empty{display:none}
 .table-tools button:active,.actions button:active{transform:scale(.97);filter:brightness(1.13)}
 .tile:active{filter:brightness(1.08)}
 .table-tools button[aria-busy=true],.actions button[aria-busy=true]{opacity:.72;cursor:progress}
-</style></head><body><header><b>NEON<span>PLAY</span> · IMOBILIÁRIO</b><a href="./jogos.html" id="back">← Jogos</a></header><section id="join"><h1>Neon Imobiliário</h1><p>Uma mesa online, até 4 jogadores. Entre e jogue!</p><input id="name" maxlength="24" placeholder="Seu nome" autocomplete="nickname"><button id="enter" class="primary">Sentar à mesa</button><p id="loadHint" style="margin-top:12px;font-size:12px;color:#d1dfca">Conectando ao jogo…</p><noscript>Ative o JavaScript para jogar.</noscript></section><div id="error" role="alert"></div><main id="game" hidden><div class="table-tools"><div class="dice"><span class="die" id="d1">⚀</span><span class="die" id="d2">⚀</span></div><div class="status" id="status">Mesa aberta</div><div class="turnclock" id="clock"></div><div class="controls" id="controls"></div><div id="requestNotice" role="status" aria-live="polite"></div></div><div class="felt" id="felt"><div class="board" id="board"><div class="center"><div class="brand">NEON<br>IMOBILIÁRIO</div><small>Compre · Construa · Conquiste</small></div></div></div><aside><div class="players" id="players"></div><div class="panel"><h2 id="propertyTitle">Propriedades</h2><div id="propertyOwner" hidden></div><p id="propertyInfo">Toque em uma casa do tabuleiro para consultar.</p><div class="actions" id="propertyActions"></div></div><div class="panel"><h2>Últimas jogadas</h2><div class="log" id="log"></div></div><div class="panel info">Dinheiro fictício. Saldo inicial $3.000. Receba $400 ao passar pelo início. Quatro casas e depois um hotel. Falência elimina o jogador. Vence o último sobrevivente.<button class="exit" id="leave">Sair da mesa</button></div></aside></main><script>
+</style></head><body><header><b>NEON<span>PLAY</span> · IMOBILIÁRIO</b><a href="./jogos.html" id="back">← Jogos</a></header><section id="join"><h1>Neon Imobiliário</h1><p>Uma mesa online, até 4 jogadores. Entre e jogue!</p><input id="name" maxlength="24" placeholder="Seu nome" autocomplete="nickname"><button id="enter" class="primary">Sentar à mesa</button><p id="loadHint" style="margin-top:12px;font-size:12px;color:#d1dfca">Conectando ao jogo…</p><noscript>Ative o JavaScript para jogar.</noscript></section><div id="error" role="alert"></div><main id="game" hidden><div class="table-tools"><div class="dice"><span class="die" id="d1">⚀</span><span class="die" id="d2">⚀</span></div><div class="status" id="status">Mesa aberta</div><div class="turnclock" id="clock"></div><div class="controls" id="controls"></div><button class="exit" id="leave" title="Sair da mesa">Sair</button><div id="requestNotice" role="status" aria-live="polite"></div></div><div class="felt" id="felt"><div class="board" id="board"><div class="center"><div class="brand">NEON<br>IMOBILIÁRIO</div><small>Compre · Construa · Conquiste</small></div></div></div><aside><div class="players" id="players"></div><div class="panel" id="propertyPanel"><h2 id="propertyTitle">Propriedades</h2><div id="propertyOwner" hidden></div><p id="propertyInfo">Toque em uma casa do tabuleiro para consultar.</p><div class="actions" id="propertyActions"></div></div><div class="panel" id="historyPanel"><h2>Últimas jogadas</h2><div class="log" id="log"></div></div></aside></main><script>
 "use strict";const $=id=>document.getElementById(id),API="https://plcyaarsfzmjoqkbqlid.supabase.co/functions/v1/neon-imobiliario",KEY="sb_publishable_WDGTdqGJnGQqhkTo6jYw2g_Ic-EIc7a",colors=["#e75c45","#398fdb","#f4bd3b","#ab70db"],groups={brown:"#855638",cyan:"#4fc6d2",pink:"#db77a7",orange:"#e6933d",red:"#d85850",yellow:"#dfbd38",green:"#399858",blue:"#306abf",rail:"#46515b",utility:"#8e9e85",chance:"#d7bc77",start:"#5d9c5d",tax:"#a9a18f",jail:"#a88575",visit:"#acae9b"},faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
 let token=localStorage.getItem("neon-imob-token");if(!token){token=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("neon-imob-token",token)}
 let s=null,busy=false,polling=false,queued=null,selected=null,lastMove=-1,offset=0,joined=false,controlSig="",propertySig="",playersSig="",logSig="",buySig="",nextPoll=0;const tiles=[];const el=(tag,t,cls)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cls)e.className=cls;return e};const money=n=>"$"+Number(n).toLocaleString("pt-BR");$("name").value=localStorage.getItem("neon-imob-name")||"";
