@@ -4,35 +4,42 @@
 
 
 
-/* Equal-size property cards across the entire perimeter, including corners. */
-#game{width:100%;max-width:1600px;grid-template-columns:minmax(0,1fr) minmax(200px,260px);gap:8px}
-.table-tools{grid-column:1/-1;position:sticky;top:0;z-index:5;background:#14291e;border:1px solid #52745c;border-radius:12px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;box-shadow:0 3px 8px #0005}
-.table-tools .dice{flex:none;gap:4px}.table-tools .die{width:36px;height:36px;font-size:32px}
-.table-tools .status{font-size:13px}.table-tools .controls{flex:1;justify-content:flex-start}.table-tools .controls button{font-size:13px;padding:8px 12px}
-.felt{display:block;overflow:visible;min-width:0;padding:5px}
-.board{--card-height:clamp(70px,6.5vw,96px);width:100%;min-width:0;max-width:none;height:auto;aspect-ratio:auto;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(11,var(--card-height));gap:3px;align-items:stretch;justify-items:stretch}
-.tile,.tile.side,.tile.mobile-side{grid-row:var(--r);grid-column:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:5px 2px 3px;gap:2px;border-radius:5px;border:2px solid #c6bb9c;background:linear-gradient(150deg,#fffdf3,#eee7d3);box-shadow:0 1px 2px #0003;text-align:center;font-size:clamp(10px,1.05vw,14px);line-height:1.08;overflow:hidden}
-.tile .stripe{height:5px;pointer-events:none}
-.tile .name,.tile.side .name,.tile.mobile-side .name{font-size:inherit;font-weight:850;padding:2px 0 0;max-width:100%;overflow-wrap:anywhere}
-.tile .price,.tile.side .price,.tile.mobile-side .price{font-size:1em;font-weight:850;color:#354433}
-.tile .owner-name,.tile.side .owner-name,.tile.mobile-side .owner-name{display:block;position:relative;width:100%;padding:2px 1px;background:var(--owner);color:var(--owner-text);font-size:.84em;font-weight:900;line-height:1.06;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px;flex-shrink:0}
-.tile.owned .stripe{height:4px;top:auto;bottom:0}.tile.owned .name{padding:0}.tile.owned{border-color:var(--owner)}
-.tile .building{font-size:.82em;font-weight:800;line-height:1;flex-shrink:0}.tile .tokens{position:static;flex:none;gap:1px;min-height:0}.tile.occupied{padding:5px 2px 3px}.tile .pawn{width:10px;height:10px}
-.tile.focus{outline:3px solid #ffda72;outline-offset:-3px}
-.center{grid-row:2/11;grid-column:2/11;gap:5px;background:radial-gradient(ellipse,#317448,#245b39)}.center .brand{font-size:clamp(22px,3.5vw,40px);opacity:.85}
+
+/* Proportional, equal-card board: no fixed-height tracks or forced zoom. */
+html,body{max-width:100%;overflow-x:hidden}
+#game{width:100%;max-width:1180px;grid-template-columns:minmax(0,1fr) minmax(190px,250px);gap:8px;align-items:start}
+.table-tools{grid-column:1/-1;position:sticky;top:0;z-index:5;background:#14291e;border:1px solid #52745c;border-radius:12px;padding:6px 9px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;box-shadow:0 3px 8px #0005}
+.table-tools .dice{flex:none;gap:4px}.table-tools .die{width:34px;height:34px;font-size:30px}.table-tools .status{font-size:13px}.table-tools .controls{flex:1;justify-content:flex-start}.table-tools .controls button{font-size:13px;padding:7px 12px}
+.felt{display:grid;place-items:center;overflow:hidden;min-width:0;padding:5px;max-height:none}
+.board{width:100%;max-width:760px;min-width:0;height:auto;aspect-ratio:1;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(11,minmax(0,1fr));gap:2px;align-items:stretch;justify-items:stretch}
+.tile,.tile.side,.tile.mobile-side{grid-row:var(--r);grid-column:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:3px 1px;gap:1px;border-radius:4px;border:1px solid #b8aa86;background:linear-gradient(145deg,#fffdf3,#eee7d3);box-shadow:0 1px 2px #0003;text-align:center;font-size:clamp(9px,1vw,13px);line-height:1.03;overflow:hidden}
+.tile .stripe{height:3px;pointer-events:none}
+.tile .name,.tile.side .name,.tile.mobile-side .name{font-size:inherit;font-weight:850;padding:0;max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex-shrink:1}
+.tile .price,.tile.side .price,.tile.mobile-side .price{font-size:.95em;font-weight:850;color:#354433;flex-shrink:0}
+.tile .owner-name,.tile.side .owner-name,.tile.mobile-side .owner-name{display:block;position:relative;width:100%;padding:1px 0;background:var(--owner);color:var(--owner-text);font-size:.86em;font-weight:900;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:2px;flex-shrink:0}
+.tile.owned .stripe{height:2px;top:auto;bottom:0}.tile.owned .name{padding:0}.tile.owned{border-color:var(--owner);box-shadow:inset 0 0 0 1px var(--owner)}
+.tile .building{font-size:.76em;font-weight:800;line-height:1;flex-shrink:0}.tile .tokens{position:absolute;right:1px;left:auto;bottom:1px;display:flex;flex-wrap:wrap;max-width:18px;gap:1px;pointer-events:none}.tile.occupied{padding:3px 1px}.tile .pawn{width:7px;height:7px;border-width:1px}
+.tile.focus{outline:2px solid #ffda72;outline-offset:-2px}
+.center{grid-row:2/11;grid-column:2/11;gap:5px;background:radial-gradient(ellipse,#317448,#245b39)}.center .brand{font-size:clamp(20px,3vw,34px);opacity:.85}
 .player{border-left:4px solid var(--player-color,#64846a)}.player b{white-space:normal;overflow-wrap:anywhere}
-#propertyOwner{font-size:15px;padding:7px;border-radius:6px;font-weight:900;overflow-wrap:anywhere;background:var(--owner,#dce9ce);color:var(--owner-text,#24412a)}
-@media(max-width:1000px){#game{grid-template-columns:minmax(0,1fr)}aside{max-height:none;overflow:visible}.players{grid-template-columns:repeat(4,minmax(0,1fr))}.felt{max-width:100%;padding:3px}}
+#propertyOwner{font-size:14px;padding:6px;border-radius:6px;font-weight:900;overflow-wrap:anywhere;background:var(--owner,#dce9ce);color:var(--owner-text,#24412a)}
+@media(max-width:1000px){#game{grid-template-columns:minmax(0,1fr);max-width:790px}aside{max-height:none;overflow:visible}.players{grid-template-columns:repeat(4,minmax(0,1fr))}.felt{max-width:100%;padding:3px}}
 @media(max-width:600px){
- #game{padding:3px;gap:5px}.felt{padding:3px;border-width:4px;border-radius:12px;max-height:none;overflow:visible}
- .board{--card-height:76px;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(15,var(--card-height));gap:2px}
- .center{grid-row:2/15;grid-column:2/7;padding:3px}.center .brand{font-size:clamp(15px,4.7vw,26px)}
- .tile,.tile.side,.tile.mobile-side{grid-row:var(--mr);grid-column:var(--mc);font-size:10px;padding:5px 1px 2px;gap:2px;border-radius:4px;line-height:1.08}
- .tile.occupied{padding:5px 1px 2px}.tile .pawn{width:8px;height:8px}
- .table-tools{padding:5px 7px;gap:5px}.table-tools .die{width:29px;height:29px;font-size:26px}.table-tools .status{font-size:12px;flex:1}.table-tools .controls{flex:1 1 52%}.table-tools .controls button{font-size:12px;padding:8px 10px}
- .players{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header{padding:7px 9px}header b{font-size:14px}
+ #game{padding:3px;gap:5px}.felt{padding:3px;border-width:4px;border-radius:12px}
+ .board{aspect-ratio:9/12;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(13,minmax(0,1fr));gap:1px}
+ .center{grid-row:2/13;grid-column:2/9;padding:3px}.center .brand{font-size:clamp(15px,4.7vw,26px)}
+ .tile,.tile.side,.tile.mobile-side{grid-row:var(--mr);grid-column:var(--mc);font-size:clamp(7px,2.05vw,10px);padding:2px 1px;gap:1px;border-radius:3px;line-height:1}
+ .tile .owner-name,.tile.side .owner-name,.tile.mobile-side .owner-name{font-size:1em;padding:1px 0}.tile.occupied{padding:2px 1px}.tile .stripe{height:2px}.tile .pawn{width:6px;height:6px}
+ .table-tools{padding:4px 6px;gap:4px}.table-tools .die{width:26px;height:26px;font-size:24px}.table-tools .status{font-size:11px;flex:1}.table-tools .controls{flex:1 1 45%}.table-tools .controls button{font-size:11px;padding:6px 9px}
+ .players{grid-template-columns:repeat(2,minmax(0,1fr))}.player{padding:5px}.panel{padding:7px}
 }
-@media(orientation:landscape) and (max-height:520px){#game{grid-template-columns:minmax(0,1fr)}.felt{max-height:none;overflow:visible}aside{max-height:none;overflow:visible}.board{min-width:0}}
+@media(orientation:landscape) and (max-height:520px){
+ #game{grid-template-columns:minmax(0,1fr) 190px;max-width:100%;padding:3px;gap:4px}
+ .felt{padding:3px}.board{width:100%;max-width:none;aspect-ratio:13/9;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:1px}
+ .center{grid-row:2/9;grid-column:2/13}.tile,.tile.side,.tile.mobile-side{grid-row:var(--lr);grid-column:var(--lc);font-size:clamp(7px,1.1vw,11px);padding:2px 1px}.tile.occupied{padding:2px 1px}
+ aside{max-height:none;overflow:visible}.players{grid-template-columns:1fr 1fr}
+}
 /* Stable controls and immediate feedback while a request is in flight. */
 #requestNotice{font-size:12px;color:#f6e4ad;font-weight:750;flex-basis:100%;min-height:0}
 #requestNotice:empty{display:none}
@@ -55,8 +62,8 @@ async function poll(){if(!joined||busy||polling||queued||document.hidden||Date.n
 async function run(action,args,expected){if(turnActions.has(action)&&expected!==context()){$("error").textContent="A mesa mudou. Confira a vez e tente novamente.";showPending(null);return}busy=true;showPending(action);$("error").textContent="";try{apply(await request(action,args),action)}catch(e){failed(e,action)}finally{busy=false;showPending(null);nextPoll=Date.now()+150}}
 function act(action,args={}){if(action==="state")return poll();if(busy||queued){$("requestNotice").textContent="Aguarde a ação em andamento…";return Promise.resolve()}const expected=context();if(polling){showPending(action);return new Promise(resolve=>{queued={action,args,context:expected,resolve}})}return run(action,args,expected)}
 function ownerStyle(e,i){e.style.setProperty("--owner",colors[i]);e.style.setProperty("--owner-text",i===2?"#252013":"#151b17")}function xy(i){if(i<=10)return[11,11-i];if(i<=20)return[21-i,1];if(i<=30)return[1,i-19];return[i-29,11]}
-function mobileXY(i){if(i<=6)return[15,7-i];if(i<=20)return[21-i,1];if(i<=26)return[1,i-19];return[i-25,7]}function button(text,fn,primary=false){const b=el("button",text,primary?"primary":"");b.onclick=fn;return b}
-function render(){if(!s||s.seat<0)return;$("game").hidden=false;$("join").hidden=true;const me=s.players[s.seat],mine=s.turn===s.seat&&s.status==="playing";const board=$("board");const purchase=mine&&s.phase==="buy"?s.move+":"+me.pos:"";if(purchase&&purchase!==buySig)selected=me.pos;buySig=purchase;s.board.forEach(([name,price,group],i)=>{const [r,c]=xy(i),o=s.props[i],pawns=s.players.map((p,j)=>!p.out&&p.pos===i?j:-1).filter(j=>j>=0),t=tiles[i]||(tiles[i]=el("button",undefined,"tile"));const fullOwner=o?s.players[o.owner].name:"";const sig=JSON.stringify([name,price,group,o?.owner,o?.level,fullOwner,pawns]);if(!t.isConnected){board.append(t);t.onclick=()=>{selected=i;render()}}t.classList.toggle("focus",selected===i);if(t.dataset.sig===sig)return;t.dataset.sig=sig;t.replaceChildren();t.className="tile"+(pawns.length?" occupied":"")+(selected===i?" focus":"");t.style.removeProperty("--owner");t.style.removeProperty("--owner-text");const [mr,mc]=mobileXY(i);t.style.setProperty("--r",r);t.style.setProperty("--c",c);t.style.setProperty("--mr",mr);t.style.setProperty("--mc",mc);if(mc===1||mc===7)t.classList.add("mobile-side");t.style.setProperty("--group",groups[group]);if(c===1||c===11)t.classList.add("side");t.append(el("span",undefined,"stripe"));if(o){const full=s.players[o.owner].name;t.classList.add("owned");ownerStyle(t,o.owner);const own=el("span","Dono: "+full,"owner-name");own.title=full;t.append(own);t.setAttribute("aria-label",name+", proprietário "+full+", "+money(price));}else t.setAttribute("aria-label",name+(price?", "+money(price):""));t.append(el("span",name,"name"));if(price)t.append(el("span",money(price),"price"));if(o?.level)t.append(el("span",o.level===5?"🏨 Hotel":"🏠 "+o.level,"building"));if(pawns.length){const w=el("span",undefined,"tokens");for(const j of pawns){const p=el("span",undefined,"pawn");p.style.background=colors[j];w.append(p)}t.append(w)}});
+function mobileXY(i){if(i<=8)return[13,9-i];if(i<=20)return[21-i,1];if(i<=28)return[1,i-19];return[i-27,9]}function landscapeXY(i){if(i<=12)return[9,13-i];if(i<=20)return[21-i,1];if(i<=32)return[1,i-19];return[i-31,13]}function button(text,fn,primary=false){const b=el("button",text,primary?"primary":"");b.onclick=fn;return b}
+function render(){if(!s||s.seat<0)return;$("game").hidden=false;$("join").hidden=true;const me=s.players[s.seat],mine=s.turn===s.seat&&s.status==="playing";const board=$("board");const purchase=mine&&s.phase==="buy"?s.move+":"+me.pos:"";if(purchase&&purchase!==buySig)selected=me.pos;buySig=purchase;s.board.forEach(([name,price,group],i)=>{const [r,c]=xy(i),o=s.props[i],pawns=s.players.map((p,j)=>!p.out&&p.pos===i?j:-1).filter(j=>j>=0),t=tiles[i]||(tiles[i]=el("button",undefined,"tile"));const fullOwner=o?s.players[o.owner].name:"";const sig=JSON.stringify([name,price,group,o?.owner,o?.level,fullOwner,pawns]);if(!t.isConnected){board.append(t);t.onclick=()=>{selected=i;render()}}t.classList.toggle("focus",selected===i);if(t.dataset.sig===sig)return;t.dataset.sig=sig;t.replaceChildren();t.className="tile"+(pawns.length?" occupied":"")+(selected===i?" focus":"");t.style.removeProperty("--owner");t.style.removeProperty("--owner-text");const [mr,mc]=mobileXY(i);t.style.setProperty("--r",r);t.style.setProperty("--c",c);t.style.setProperty("--mr",mr);t.style.setProperty("--mc",mc);const [lr,lc]=landscapeXY(i);t.style.setProperty("--lr",lr);t.style.setProperty("--lc",lc);if(mc===1||mc===7)t.classList.add("mobile-side");t.style.setProperty("--group",groups[group]);if(c===1||c===11)t.classList.add("side");t.append(el("span",undefined,"stripe"));if(o){const full=s.players[o.owner].name;t.classList.add("owned");ownerStyle(t,o.owner);const own=el("span",full,"owner-name");own.title=full;t.append(own);t.setAttribute("aria-label",name+", proprietário "+full+", "+money(price));}else t.setAttribute("aria-label",name+(price?", "+money(price):""));t.append(el("span",name,"name"));if(price)t.append(el("span",money(price),"price"));if(o?.level)t.append(el("span",o.level===5?"🏨 Hotel":"🏠 "+o.level,"building"));if(pawns.length){const w=el("span",undefined,"tokens");for(const j of pawns){const p=el("span",undefined,"pawn");p.style.background=colors[j];w.append(p)}t.append(w)}});
 const ps=JSON.stringify([s.players,s.seat,s.turn,s.status,s.props]);if(ps!==playersSig){playersSig=ps;$("players").replaceChildren();s.players.forEach((p,i)=>{const card=el("div",undefined,"player"+(s.status==="playing"&&s.turn===i?" active":"")+(p.out?" out":"")),av=el("span",undefined,"avatar");card.style.setProperty("--player-color",colors[i]);av.style.setProperty("--pc",colors[i]);av.append(el("i",p.face));const a=el("div");a.append(el("b",p.name+(i===s.seat?" (você)":"")),el("strong",money(p.cash)),el("small",p.out?"Falido":Object.values(s.props).filter(o=>o.owner===i).length+" imóveis"));card.append(av,a);$("players").append(card)});}
 $("d1").textContent=faces[Math.max(0,s.dice[0]-1)];$("d2").textContent=faces[Math.max(0,s.dice[1]-1)];if(lastMove!==s.move){if(lastMove>=0)for(const id of ["d1","d2"]){$(id).classList.remove("spin");void $(id).offsetWidth;$(id).classList.add("spin")}lastMove=s.move}
 $("status").textContent=s.status==="waiting"?"Mesa aberta · inicie quando quiser":s.status==="finished"?(s.winner===null?"Partida encerrada":s.players[s.winner].name+" venceu!"):(mine?"É sua vez!":"Vez de "+s.players[s.turn].name);
